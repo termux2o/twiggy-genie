@@ -19,6 +19,15 @@ from contextlib import asynccontextmanager
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    print("[STARTUP] running seed...", flush=True)
+    try:
+        from .seed import seed
+        seed()
+    except Exception as e:
+        import traceback
+        print("[STARTUP] seed failed:", e, flush=True)
+        traceback.print_exc()
+
     async with mcp.session_manager.run():
         yield
 app = FastAPI(title="Twiggy Genie", lifespan=lifespan)
@@ -210,11 +219,6 @@ async def mcp_middleware(request, call_next):
 def health():
     return {"ok": True}
 
-@app.on_event("startup")
-def _startup():
-    from .seed import seed
-    try: seed()
-    except Exception as e: print("seed skipped:", e)
 
 # ---------- Serve built frontend (single-service deploy) ----------
 from fastapi.staticfiles import StaticFiles
