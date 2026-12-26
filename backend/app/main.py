@@ -215,3 +215,26 @@ def _startup():
     from .seed import seed
     try: seed()
     except Exception as e: print("seed skipped:", e)
+
+# ---------- Serve built frontend (single-service deploy) ----------
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+FRONTEND_DIST = os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "dist")
+
+if os.path.isdir(FRONTEND_DIST):
+    _assets = os.path.join(FRONTEND_DIST, "assets")
+    if os.path.isdir(_assets):
+        app.mount("/assets", StaticFiles(directory=_assets), name="assets")
+
+    @app.get("/{full_path:path}")
+    def serve_frontend(full_path: str):
+        # Never intercept API/MCP/health paths
+        if (full_path.startswith("api")
+                or full_path.startswith("mcp")
+                or full_path == "health"):
+            return JSONResponse({"error": "Not found"}, status_code=404)
+        index = os.path.join(FRONTEND_DIST, "index.html")
+        if os.path.exists(index):
+            return FileResponse(index)
+        return JSONResponse({"error": "Frontend not built"}, status_code=500)
