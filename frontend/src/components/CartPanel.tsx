@@ -8,8 +8,12 @@ export default function CartPanel({ refreshKey }: { refreshKey: number }) {
 
   async function load() {
     try {
-      setCart(await viewCart());
-    } catch {}
+      const c = await viewCart();
+      setCart(c);
+    } catch (e: any) {
+      // Ignore auth errors — App.tsx handles logout via auth:expired event
+      if (e.message?.includes("Session expired")) return;
+    }
   }
 
   useEffect(() => {
@@ -38,31 +42,21 @@ export default function CartPanel({ refreshKey }: { refreshKey: number }) {
   return (
     <div className="cart-card">
       <h3>Cart</h3>
-
       {cart.items.length === 0 ? (
         <p className="cart-empty">Empty</p>
       ) : (
         cart.items.map((i: any) => (
           <div key={i.dish_id} className="cart-item">
-            <span>
-              {i.name} × {i.qty}
-            </span>
+            <span>{i.name} × {i.qty}</span>
             <span>₹{i.line_total}</span>
           </div>
         ))
       )}
-
       <div className="cart-total">Total: ₹{cart.total}</div>
-
       <div className="cart-actions">
         <button onClick={onPreview}>Preview order</button>
-        {conf && (
-          <button className="secondary" onClick={onPlace}>
-            Place order
-          </button>
-        )}
+        {conf && <button className="secondary" onClick={onPlace}>Place order</button>}
       </div>
-
       {msg && <div className="cart-msg">{msg}</div>}
     </div>
   );

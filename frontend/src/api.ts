@@ -1,23 +1,26 @@
-const API = ""; // same-origin via Vite proxy
+const API = ""; // same-origin
 
 export function getToken() { return localStorage.getItem("token") || ""; }
 export function setToken(t: string) { localStorage.setItem("token", t); }
 export function clearToken() { localStorage.removeItem("token"); }
 
 async function req(path: string, opts: RequestInit = {}) {
+  const token = getToken();
   const res = await fetch(API + path, {
     ...opts,
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${getToken()}`,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(opts.headers || {}),
     },
   });
 
   if (res.status === 401) {
-    clearToken();
-    // force the app to re-render back to login
-    window.location.reload();
+    // Genuine session expiry — clear token and let App.tsx handle logout via state
+    if (token) {
+      clearToken();
+      window.dispatchEvent(new Event("auth:expired"));
+    }
     throw new Error("Session expired — please sign in again");
   }
 
