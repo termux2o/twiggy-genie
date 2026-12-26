@@ -10,7 +10,6 @@ export default function App() {
   const [email, setEmail] = useState("demo@twiggy.test");
   const [pw, setPw] = useState("demo1234");
 
-  // Listen for genuine 401 session expiry
   useEffect(() => {
     const handler = () => {
       clearToken();
@@ -19,16 +18,6 @@ export default function App() {
     window.addEventListener("auth:expired", handler);
     return () => window.removeEventListener("auth:expired", handler);
   }, []);
-
-  async function doLogin() {
-    try {
-      const r = await login({ email, password: pw });
-      setToken(r.token);
-      setTok(r.token);
-    } catch {
-      await doSignup();
-    }
-  }
 
   async function doSignup() {
     const r = await signup({
@@ -44,6 +33,16 @@ export default function App() {
     setTok(r.token);
   }
 
+  async function doLogin() {
+    try {
+      const r = await login({ email, password: pw });
+      setToken(r.token);
+      setTok(r.token);
+    } catch {
+      await doSignup();
+    }
+  }
+
   function doLogout() {
     clearToken();
     setTok("");
@@ -54,11 +53,23 @@ export default function App() {
       <div className="auth-wrap">
         <div className="auth-card">
           <h2>Twiggy Genie</h2>
-          <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
-          <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="Password" />
+          <input
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email"
+          />
+          <input
+            type="password"
+            value={pw}
+            onChange={(e) => setPw(e.target.value)}
+            placeholder="Password"
+          />
           <div className="row">
             <button onClick={doLogin}>Login</button>
-            <button onClick={doSignup} style={{ background: "#e2e8f0", color: "#1e293b" }}>
+            <button
+              onClick={doSignup}
+              style={{ background: "#e2e8f0", color: "#1e293b" }}
+            >
               Sign up
             </button>
           </div>
@@ -71,7 +82,9 @@ export default function App() {
     <>
       <div className="topbar">
         <span className="brand">Twiggy Genie</span>
-        <button className="logout-btn" onClick={doLogout}>Logout</button>
+        <button className="logout-btn" onClick={doLogout}>
+          Logout
+        </button>
       </div>
       <div className="app-shell">
         <Chat onCartChange={() => setRefreshKey((k) => k + 1)} />

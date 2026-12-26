@@ -16,7 +16,7 @@ async function req(path: string, opts: RequestInit = {}) {
   });
 
   if (res.status === 401) {
-    // Genuine session expiry — clear token and let App.tsx handle logout via state
+    // Only treat as session expiry if a token was actually sent.
     if (token) {
       clearToken();
       window.dispatchEvent(new Event("auth:expired"));
