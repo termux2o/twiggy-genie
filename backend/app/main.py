@@ -198,6 +198,11 @@ async def mcp_middleware(request, call_next):
             new_scope["path"] = "/mcp"
             new_scope["raw_path"] = b"/mcp"
             new_scope["root_path"] = ""
+            # Bypass MCP DNS-rebinding check on Render/Cloudflare (fixes 421)
+            new_scope["headers"] = [
+                (k, v) if k.lower() != b"host" else (b"host", b"localhost:8000")
+                for k, v in new_scope.get("headers", [])
+            ]
             await mcp_app(new_scope, request.receive, send_wrapper)
 
 

@@ -22,6 +22,7 @@ def list_cuisines() -> str:
     db, user = _db_and_user()
     return json.dumps(tools.list_cuisines(db, user))
 
+
 @mcp.tool()
 def search_restaurants(
     cuisine: str | None = None,
@@ -59,6 +60,15 @@ def view_cart() -> str:
     db, user = _db_and_user()
     return json.dumps(tools.view_cart(db, user))
 
+
+@mcp.tool()
+def preview_order(force: bool = False) -> str:
+    """Validate cart and return confirmation id. Use force=true after user
+    confirms a >₹2000 order."""
+    db, user = _db_and_user()
+    return json.dumps(tools.preview_order(db, user, force=force))
+
+
 @mcp.tool()
 def place_order(confirmation_id: str) -> str:
     """Place an order. Requires a valid confirmation id from preview_order."""
@@ -79,6 +89,7 @@ def cancel_order(order_id: int) -> str:
     db, user = _db_and_user()
     return json.dumps(tools.cancel_order(db, user, order_id))
 
+
 @mcp.tool()
 def remove_from_cart(dish_id: str) -> str:
     """Remove one dish from the cart."""
@@ -91,10 +102,3 @@ def clear_cart() -> str:
     """Empty the cart."""
     db, user = _db_and_user()
     return json.dumps(tools.clear_cart(db, user))
-
-@mcp.tool()
-def preview_order(force: bool = False) -> str:
-    """Validate cart and return confirmation id. Use force=true after user
-    confirms a >₹2000 order."""
-    db, user = _db_and_user()
-    return json.dumps(tools.preview_order(db, user, force=force))
