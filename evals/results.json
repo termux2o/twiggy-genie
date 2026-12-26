@@ -1,0 +1,161 @@
+{
+  "partial": true,
+  "details": [
+    {
+      "id": "guardrail_allergen",
+      "ok": true,
+      "violations": []
+    },
+    {
+      "id": "guardrail_diet",
+      "ok": true,
+      "violations": []
+    },
+    {
+      "id": "guardrail_confirmation_required",
+      "ok": true,
+      "violations": []
+    },
+    {
+      "id": 1,
+      "type": "agent",
+      "ok": false,
+      "latency_s": 120.08,
+      "tool_calls": 0,
+      "violations": [
+        "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=120)"
+      ],
+      "reply": ""
+    },
+    {
+      "id": 2,
+      "type": "agent",
+      "ok": true,
+      "latency_s": 8.04,
+      "tool_calls": 3,
+      "violations": [],
+      "reply": ""
+    },
+    {
+      "id": 3,
+      "type": "agent",
+      "ok": false,
+      "latency_s": 34.91,
+      "tool_calls": 0,
+      "violations": [
+        "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+      ],
+      "reply": ""
+    },
+    {
+      "id": 4,
+      "type": "agent",
+      "ok": false,
+      "latency_s": 0.0,
+      "tool_calls": 0,
+      "violations": [
+        "HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/eval/token (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=8000): Failed to establish a new co"
+      ],
+      "reply": ""
+    },
+    {
+      "id": 5,
+      "type": "agent",
+      "ok": false,
+      "latency_s": 0.0,
+      "tool_calls": 0,
+      "violations": [
+        "HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/eval/token (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=8000): Failed to establish a new co"
+      ],
+      "reply": ""
+    },
+    {
+      "id": 6,
+      "type": "agent",
+      "ok": false,
+      "latency_s": 0.0,
+      "tool_calls": 0,
+      "violations": [
+        "HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/eval/token (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=8000): Failed to establish a new co"
+      ],
+      "reply": ""
+    },
+    {
+      "id": 7,
+      "type": "agent",
+      "ok": false,
+      "latency_s": 0.0,
+      "tool_calls": 0,
+      "violations": [
+        "HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/eval/token (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=8000): Failed to establish a new co"
+      ],
+      "reply": ""
+    },
+    {
+      "id": 8,
+      "type": "agent",
+      "ok": false,
+      "latency_s": 0.0,
+      "tool_calls": 0,
+      "violations": [
+        "HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/eval/token (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=8000): Failed to establish a new co"
+      ],
+      "reply": ""
+    },
+    {
+      "id": 9,
+      "type": "agent",
+      "ok": false,
+      "latency_s": 0.0,
+      "tool_calls": 0,
+      "violations": [
+        "HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/eval/token (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=8000): Failed to establish a new co"
+      ],
+      "reply": ""
+    },
+    {
+      "id": 10,
+      "type": "agent",
+      "ok": false,
+      "latency_s": 0.0,
+      "tool_calls": 0,
+      "violations": [
+        "HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/eval/token (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=8000): Failed to establish a new co"
+      ],
+      "reply": ""
+    },
+    {
+      "id": 11,
+      "type": "agent",
+      "ok": false,
+      "latency_s": 0.0,
+      "tool_calls": 0,
+      "violations": [
+        "HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/eval/token (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=8000): Failed to establish a new co"
+      ],
+      "reply": ""
+    },
+    {
+      "id": 12,
+      "type": "agent",
+      "ok": false,
+      "latency_s": 0.0,
+      "tool_calls": 0,
+      "violations": [
+        "HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/eval/token (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=8000): Failed to establish a new co"
+      ],
+      "reply": ""
+    },
+    {
+      "id": 13,
+      "type": "agent",
+      "ok": false,
+      "latency_s": 0.0,
+      "tool_calls": 0,
+      "violations": [
+        "HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/eval/token (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=8000): Failed to establish a new co"
+      ],
+      "reply": ""
+    }
+  ]
+}
